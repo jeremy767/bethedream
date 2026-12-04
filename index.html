@@ -3156,23 +3156,25 @@ button.btn[data-toolreq]{cursor:pointer;font:inherit}
   .doors .door-art{height:clamp(84px,12vh,128px)}
 }
 
-/* Hero: show the whole 16:9 film, never cropped */
+/* Hero: whole frame visible, whole home page on one screen.
+   The film keeps its full 16:9 frame (no cropping) at the tallest size
+   that still leaves room for the quote and the four doors; its side
+   edges fade into navy so the hero still reads as full width. */
 .home-hero{background:#16206B}
-.hh-film .vframe iframe{left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;aspect-ratio:auto!important}
-.hh-film .vframe{background-size:cover;background-position:center}
-@media(min-width:1100px){
-  .home-hero{--hh:clamp(300px,calc(100vh - 330px),640px);--hvw:min(100vw,calc(var(--hh) * 16 / 9))}
-  .hh-film .vframe{height:var(--hh)!important;width:var(--hvw);margin-left:auto}
-  .hh-copy{position:absolute;left:0;top:0;bottom:0;width:calc(100% - var(--hvw));display:flex;align-items:center;z-index:2}
-  .hh-copy .wrap{width:auto;max-width:none;margin:0;padding:0 40px 90px 56px}
-  .hh-copy h1.d{font-size:clamp(2.6rem,4.4vw,4.6rem);line-height:1}
-  .hh-copy p{max-width:22ch}
-  .hh-film .hbar{left:24px!important;right:auto!important;transform:none!important;width:calc(100% - var(--hvw) - 48px)!important;bottom:20px!important;flex-wrap:wrap}
+@media(min-width:900px){
+  .home-hero{--hh:clamp(320px,calc(100vh - 268px),760px);--hvw:min(100vw,calc(var(--hh) * 16 / 9))}
+  .hh-film .vframe{height:var(--hh)!important;width:100%;background:#16206B!important}
+  .hh-film .vframe iframe{left:50%!important;top:0!important;width:var(--hvw)!important;height:100%!important;transform:translateX(-50%)!important;aspect-ratio:auto!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  .why{padding:10px 0 11px}
+  .why-line2{font-size:clamp(1.1rem,1.55vw,1.45rem)}
+  .doors{padding:6px 0 8px}
+  .doors .door-art{height:clamp(76px,11vh,120px)}
 }
-@media(max-width:1099px){
+@media(max-width:899px){
   .home-hero{display:flex;flex-direction:column-reverse}
   .hh-copy{position:static!important;padding:18px 0 14px}
-  .hh-film .vframe{height:auto!important;aspect-ratio:16/9;width:100%}
+  .hh-film .vframe{height:56.25vw!important;width:100%;background-size:cover}
+  .hh-film .vframe iframe{left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important}
   .hh-film .hbar{position:static!important;transform:none!important;width:auto!important;margin:0!important;border-radius:0!important}
 }
 </style>
